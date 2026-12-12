@@ -115,5 +115,5 @@ if st.button("Calculate"):
     )
 
     st.subheader("Ranking Chart")
-    st.bar_chart(ranked.set_index("name_col")["TOPSIS_Score"])
+    st.bar_chart(ranked.set_index(name_col)["TOPSIS_Score"])
 
