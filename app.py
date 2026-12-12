@@ -19,7 +19,7 @@ problem = st.text_area("Business Problem",
 #2.Alternatives and Criteria Data
 st.header("2. Shipping Alternatives & Criteria")
 df=pd.read_csv("data/SmartShop.csv")
-df.columns=df.columns.str.strip(
+df.columns=df.columns.str.strip()
 
 filter_choice = st.selectbox("Show Providers", ["All (8)", "Domestic Only", "International Only"])
 if filter_choice == "Domestic Only":
