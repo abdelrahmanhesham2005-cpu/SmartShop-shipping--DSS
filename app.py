@@ -1,3 +1,4 @@
+from pathlib import path
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -7,6 +8,7 @@ st.title("SmartShop — Decision Support System (AHP + TOPSIS)")
 st.caption("AHP : calculate criteria weights | Topsis : Rank options")
 
 criteria = ["Shipping_Cost", "Delivery_Time", "Success_Rate", "Customer_Satisfaction"]
+BASE_DIR = Path(__file__).resolve().parent
 
 #1-problem defination
 st.header("1. Problem Definition")
