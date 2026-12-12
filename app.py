@@ -19,6 +19,7 @@ problem = st.text_area("Business Problem",
 #2.Alternatives and Criteria Data
 st.header("2. Shipping Alternatives & Criteria")
 df=pd.read_csv("data/SmartShop.csv")
+df.columns=df.columns.str.strip(
 
 filter_choice = st.selectbox("Show Providers", ["All (8)", "Domestic Only", "International Only"])
 if filter_choice == "Domestic Only":
@@ -54,7 +55,8 @@ def calculate_ahp(matrix_df):
 
 #Topsis Matrix
 def calculate_topsis(data_df, crit_cols, weights, impacts):
-    X = data_df[crit_cols].to_numpy(dtype=float)
+    cols = crit_cols if all(c in data_df.columns for c in crit_cols) else data_df.select_dtypes(include=[np.number]).columns[:len(crit_cols)]
+    X = data_df[cols].to_numpy(dtype=float)
     norm_df = np.sqrt(np.sum(X ** 2, axis=0))
     norm_df = np.where(norm_df== 0, 1e-9, norm_df)
 
