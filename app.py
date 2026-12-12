@@ -103,7 +103,7 @@ if st.button("Calculate"):
 
     ranked = calculate_topsis(edited_df, criteria, weights, impacts)
     name_col = "Alternative" if "Alternative" in ranked.columns else ranked.columns[0]
-    extra_cols = [c for c in ["Rank", name_col, "Type", "TOPSIS_Score"] + criteria if c in ranked.columns]
+    extra_cols = [c for c in [name_col] + criteria if c in ranked.columns]
 
     st.subheader("Providers Ranking (TOPSIS)")
     st.dataframe(ranked[extra_cols] , use_container_width=True)
