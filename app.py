@@ -41,7 +41,7 @@ edited_ahp = st.data_editor(ahp_df, use_container_width=True)
 
 def calculate_ahp(matrix_df):
     cols = criteria if all(c in matrix_df.columns for c in criteria) else matrix_df.select_dtypes(include=[np.number]).columns[:len(criteria)]
-    A = matrix_df[criteria].to_numpy(dtype=float)
+    A = matrix_df[cols].to_numpy(dtype=float)
     n = A.shape[0]
     weights = (A / A.sum(axis=0)).mean(axis=1)
     weights = weights / weights.sum()
