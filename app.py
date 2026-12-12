@@ -18,7 +18,7 @@ problem = st.text_area("Business Problem",
 
 #2.Alternatives and Criteria Data
 st.header("2. Shipping Alternatives & Criteria")
-df=pd.read_csv("/data/SmartShop.csv")
+df=pd.read_csv("data/SmartShop.csv")
 
 filter_choice = st.selectbox("Show Providers", ["All (8)", "Domestic Only", "International Only"])
 if filter_choice == "Domestic Only":
@@ -32,7 +32,7 @@ edited_df = st.data_editor(data_to_edit, num_rows="dynamic", use_container_width
 
 #3-Ahp Matrix
 st.header("3. AHP Pairwise Comparison Matrix")
-ahp_df=pd.read_csv("/data/Ahp-wights.csv")
+ahp_df=pd.read_csv("data/Ahp-wights.csv")
 
 if ahp_df.columns[0].lower() in ["criterion", "criteria", "unnamed: 0"]:
     ahp_df = ahp_df.set_index(ahp_df.columns[0])
