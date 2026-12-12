@@ -1,9 +1,10 @@
+%%writefile app.py
 import numpy as np
 import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="SmartShop Shipping Company", layout="wide")
-st.title("SmartShop — Decision Support System (AHP + TOPSIS)")
+st.title("Shipping — Decision Support System (AHP + TOPSIS)")
 st.caption("AHP : calculate criteria weights | Topsis : Rank options")
 
 criteria = ["Shipping_Cost", "Delivery_Time", "Success_Rate", "Customer_Satisfaction"]
