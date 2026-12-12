@@ -47,7 +47,7 @@ def calculate_ahp(matrix_df):
     weights = (A / A.sum(axis=0)).mean(axis=1)
     weights = weights / weights.sum()
 
-    lambda_max = np.mean((A @ weights) / weights)
+    lambda_max = np.mean((A @ weights) / np.where(weights == 0, 1e-9, weights))
     ci = (lambda_max - n) / (n - 1) if n > 1 else 0.0
     ri = {1: 0.0, 2: 0.0, 3: 0.58, 4: 0.90, 5: 1.12}.get(n, 1.12)
     cr = ci / ri if ri > 0 else 0.0
