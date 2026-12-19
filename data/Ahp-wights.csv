@@ -1,6 +1,6 @@
 Criterion,Shipping Cost,Delivery Time,Success Rate,Customer Satisfaction,Damage Rate
-Shipping_Cost,1,1.4,3.5,1.94,2.92
-Delivery_Time,0.71,1,2.5,1.39,2.08
-Damage_Rate,0.29,0.4,1,0.56,0.83
-Success_Rate,0.51,0.72,1.8,1,1.5
-Customer_Satisfaction,0.34,0.48,1.2,0.67,1
+Shipping_Cost,1,2,4,1.5,3
+Delivery_Time,0.5,1,3,0.75,2
+Damage_Rate,0.25,0.33,1,0.33,0.5
+Success_Rate,0.67,1.33,3,1,2
+Customer_Satisfaction,0.33,0.5,2,0.5,1
