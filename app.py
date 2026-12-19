@@ -108,15 +108,14 @@ if st.button("Calculate"):
         name_col = "Alternative" if "Alternative" in ranked.columns else ranked.columns[0]
         extra_cols = [c for c in ["Rank", name_col, "Type", "TOPSIS_Score"] + criteria if c in ranked.columns]
 
-       st.subheader("Providers Ranking (TOPSIS)")
-       st.dataframe(ranked[extra_cols] , use_container_width=True)
+        st.subheader("Providers Ranking (TOPSIS)")
+        st.dataframe(ranked[extra_cols], use_container_width=True)
 
-       top_provider = ranked.iloc[0]
-       st.success(
-          f"Best shipping option for {company}: **{top_provider[name_col]}** "
-          f"(TOPSIS Score: **{top_provider['TOPSIS_Score']:.4f}**)"
-       )
+        top_provider = ranked.iloc[0]
+        st.success(
+            f"Best shipping option for {company}: **{top_provider[name_col]}** "
+            f"(TOPSIS Score: **{top_provider['TOPSIS_Score']:.4f}**)"
+        )
 
-      st.subheader("Ranking Chart")
-      st.bar_chart(ranked.set_index(name_col)["TOPSIS_Score"])
-
+        st.subheader("Ranking Chart")
+        st.bar_chart(ranked.set_index(name_col)["TOPSIS_Score"])
