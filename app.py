@@ -101,7 +101,7 @@ if st.button("Calculate"):
     st.dataframe(weights_table, use_container_width=True)
     st.write(f"**Consistency Ratio (CR):** {cr:.4f}")
 
-     if cr > 0.10:
+    if cr > 0.10:
         st.warning("CR أكبر من 0.10 — في تناقض في مصفوفة AHP. عدّل القيم في القسم 3 ثم اضغط Calculate مرة أخرى.")
         st.stop()
 
