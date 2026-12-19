@@ -103,7 +103,7 @@ if st.button("Calculate"):
 
     if cr > 0.10:
         st.warning("CR is above 0.10, so the AHP matrix is inconsistent. Edit the values in Section 3, then click Calculate again.")
-        st.stop()
+    else:
 
     ranked = calculate_topsis(edited_df, criteria, weights, impacts)
     name_col = "Alternative" if "Alternative" in ranked.columns else ranked.columns[0]
