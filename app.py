@@ -39,7 +39,7 @@ ahp_df=pd.read_csv("data/Ahp-wights.csv")
 if ahp_df.columns[0].lower() in ["criterion", "criteria", "unnamed: 0"]:
     ahp_df = ahp_df.set_index(ahp_df.columns[0])
 
-edited_ahp = st.data_editor(ahp_df, use_container_width=True)
+edited_ahp = st.data_editor(ahp_df.astype(float), use_container_width=True, num_rows="fixed")
 
 def calculate_ahp(matrix_df):
     cols = criteria if all(c in matrix_df.columns for c in criteria) else matrix_df.select_dtypes(include=[np.number]).columns[:len(criteria)]
