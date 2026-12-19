@@ -101,6 +101,10 @@ if st.button("Calculate"):
     st.dataframe(weights_table, use_container_width=True)
     st.write(f"**Consistency Ratio (CR):** {cr:.4f}")
 
+     if cr > 0.10:
+        st.warning("CR أكبر من 0.10 — في تناقض في مصفوفة AHP. عدّل القيم في القسم 3 ثم اضغط Calculate مرة أخرى.")
+        st.stop()
+
     ranked = calculate_topsis(edited_df, criteria, weights, impacts)
     name_col = "Alternative" if "Alternative" in ranked.columns else ranked.columns[0]
     extra_cols = [c for c in ["Rank", name_col, "Type", "TOPSIS_Score"] + criteria if c in ranked.columns]
