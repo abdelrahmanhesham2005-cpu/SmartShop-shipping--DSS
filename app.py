@@ -102,7 +102,7 @@ if st.button("Calculate"):
     st.write(f"**Consistency Ratio (CR):** {cr:.4f}")
 
     if cr > 0.10:
-        st.warning("CR أكبر من 0.10 — في تناقض في مصفوفة AHP. عدّل القيم في القسم 3 ثم اضغط Calculate مرة أخرى.")
+        st.warning("CR is above 0.10, so the AHP matrix is inconsistent. Edit the values in Section 3, then click Calculate again.")
         st.stop()
 
     ranked = calculate_topsis(edited_df, criteria, weights, impacts)
